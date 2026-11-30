@@ -1,0 +1,12 @@
+FROM docker.io/library/python:3.14
+
+RUN apt-get update && apt-get install -y --no-install-recommends libegl1 libgl1 libgl1-mesa-dri && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir pytest moderngl==6.0.1b2
+RUN git clone https://github.com/moderngl/moderngl /moderngl
+
+WORKDIR /app
+COPY . .
+RUN pip install --no-cache-dir .
+RUN cp tests/conftest.py /moderngl/tests/ && cd /moderngl && python -m pytest -v tests
+
+# podman build . -f tests/Containerfile

@@ -2,65 +2,16 @@ name: build
 
 on:
   push:
-    branches: [main]
   pull_request:
-    branches: [main]
-
   workflow_dispatch:
 
 jobs:
-
   build:
     name: build
-    runs-on: ${{ matrix.os }}
-
-    strategy:
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-        python-version: ['3.8', '3.9', '3.10', '3.11', '3.12', '3.13', '3.14']
-        architecture: ['x64']
+    runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v6
 
-      - name: setup
-        uses: actions/setup-python@v6
-        with:
-          python-version: ${{ matrix.python-version }}
-          architecture: ${{ matrix.architecture }}
-
-      - name: system deps
-        if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libgl1-mesa-dev libegl1-mesa-dev libx11-dev
-
-      - name: deps
-        run: python -m pip install -U pip wheel setuptools
-
-      - name: wheel
-        run: python setup.py bdist_wheel
-
-  build-aarch64:
-    strategy:
-      fail-fast: false
-    runs-on: ubuntu-latest
-    env:
-      py: /opt/python/cp39-cp39/bin/python
-      img: quay.io/pypa/manylinux2014_aarch64
-
-    steps:
-    - name: Checkout
-      uses: actions/checkout@v6
-
-    - name: Set up QEMU
-      id: qemu
-      uses: docker/setup-qemu-action@v3
-
-    - name: Install dependencies
-      run: |
-            docker run --rm -v ${{ github.workspace }}:/ws:rw --workdir=/ws \
-            ${{ env.img }} \
-            bash -exc '${{ env.py }} -m venv .env && \
-            source .env/bin/activate && \
-            python -m pip install -U pip wheel setuptools && \
-            python setup.py bdist_wheel && \
-            deactivate'
+      - name: build
+        run: docker build . -f tests/Containerfile
