@@ -45,6 +45,6 @@ jobs:
     steps:
       - uses: actions/upload-artifact/merge@v6
         with:
-          name: glcontext-3.1.0
+          name: glcontext-3.2.0
           pattern: package-*
           delete-merged: true

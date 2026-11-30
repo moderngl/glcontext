@@ -1,5 +1,9 @@
 # Change Log
 
+## 3.2.0
+
+Python 3.14 free-threaded wheels, arm wheels for linux and windows
+
 ## 3.1.0
 
 Python 3.14 support
