@@ -37,7 +37,7 @@ jobs:
           path: package/*
 
   release-riscv:
-    name: Build riscv64
+    name: Build on ubuntu-qemu-riscv64
     runs-on: ubuntu-latest
 
     steps:
@@ -62,7 +62,7 @@ jobs:
 
       - uses: actions/upload-artifact@v6
         with:
-          name: package-riscv64
+          name: package-ubuntu-qemu-riscv64
           path: package/*
 
   merge:
